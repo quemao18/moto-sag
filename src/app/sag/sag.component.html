@@ -25,12 +25,12 @@
                           placeholder="Ejm. 600">
                         <span class="mat-suffix" matSuffix>mm</span>
                         <mat-hint>{{ 'SAG.MEASURE_BENCH' | translate }}</mat-hint>
-                        @if (sagRearForm.get('raFormControl').hasError('pattern')) {
+                        @if (sagRearForm.get('raFormControl')?.hasError('pattern')) {
                           <mat-error>
                             {{ 'ERROR.ERROR_1' | translate }}
                           </mat-error>
                         }
-                        @if (sagRearForm.get('raFormControl').hasError('required')) {
+                        @if (sagRearForm.get('raFormControl')?.hasError('required')) {
                           <mat-error>
                             {{ 'SAG.MEASURE' | translate }} A {{ 'SAG.IS' | translate }} <strong>{{
                           'ERROR.REQUIRED' | translate }}</strong>
@@ -45,12 +45,12 @@
                         placeholder="Ejm. 565">
                       <span class="mat-suffix" matSuffix>mm</span>
                       <mat-hint>{{ 'SAG.MEASURE_GROUND' | translate }}</mat-hint>
-                      @if (sagRearForm.get('rbFormControl').hasError('pattern')) {
+                      @if (sagRearForm.get('rbFormControl')?.hasError('pattern')) {
                         <mat-error>
                           {{ 'ERROR.ERROR_1' | translate }}
                         </mat-error>
                       }
-                      @if (sagRearForm.get('rbFormControl').hasError('required')) {
+                      @if (sagRearForm.get('rbFormControl')?.hasError('required')) {
                         <mat-error>
                           {{ 'SAG.MEASURE' | translate }} B {{ 'SAG.IS' | translate }} <strong>{{
                         'ERROR.REQUIRED' | translate }}</strong>
@@ -65,7 +65,7 @@
                       placeholder="Ejm. 500">
                     <span class="mat-suffix" matSuffix>mm</span>
                     <mat-hint>{{ 'SAG.MEASURE_RIDER' | translate }}</mat-hint>
-                    @if (sagRearForm.get('rcFormControl').hasError('pattern')) {
+                    @if (sagRearForm.get('rcFormControl')?.hasError('pattern')) {
                       <mat-error>
                         {{ 'ERROR.ERROR_1' | translate }}
                       </mat-error>
@@ -116,12 +116,12 @@
                               placeholder="Ejm. 600">
                             <span class="mat-suffix" matSuffix>mm</span>
                             <mat-hint>{{ 'SAG.MEASURE_BENCH' | translate }}</mat-hint>
-                            @if (sagRearForm.get('raFormControl').hasError('pattern')) {
+                            @if (sagFrontForm.get('raFormControl')?.hasError('pattern')) {
                               <mat-error>
                                 {{ 'ERROR.ERROR_1' | translate }}
                               </mat-error>
                             }
-                            @if (sagRearForm.get('raFormControl').hasError('required')) {
+                            @if (sagFrontForm.get('raFormControl')?.hasError('required')) {
                               <mat-error>
                                 {{ 'SAG.MEASURE' | translate }} A {{ 'SAG.IS' | translate }} <strong>{{
                               'ERROR.REQUIRED' | translate }}</strong>
@@ -136,12 +136,12 @@
                             placeholder="Ejm. 570">
                           <span class="mat-suffix" matSuffix>mm</span>
                           <mat-hint>{{ 'SAG.MEASURE_GROUND' | translate }}</mat-hint>
-                          @if (sagRearForm.get('rbFormControl').hasError('pattern')) {
+                          @if (sagFrontForm.get('rbFormControl')?.hasError('pattern')) {
                             <mat-error>
                               {{ 'ERROR.ERROR_1' | translate }}
                             </mat-error>
                           }
-                          @if (sagRearForm.get('rbFormControl').hasError('required')) {
+                          @if (sagFrontForm.get('rbFormControl')?.hasError('required')) {
                             <mat-error>
                               {{ 'SAG.MEASURE' | translate }} B {{ 'SAG.IS' | translate }} <strong>{{
                             'ERROR.REQUIRED' | translate }}</strong>
@@ -156,7 +156,7 @@
                           placeholder="Ejm. 540">
                         <span class="mat-suffix" matSuffix>mm</span>
                         <mat-hint>{{ 'SAG.MEASURE_RIDER' | translate }}</mat-hint>
-                        @if (sagRearForm.get('rcFormControl').hasError('pattern')) {
+                        @if (sagFrontForm.get('rcFormControl')?.hasError('pattern')) {
                           <mat-error>
                             {{ 'ERROR.ERROR_1' | translate }}
                           </mat-error>

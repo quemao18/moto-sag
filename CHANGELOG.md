@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0 (2026-12-02)
+
+- **angular:** Migrated to Angular 22, Angular CLI 22, CDK/Material 22, and TypeScript 6
+- **firebase:** Migrated AngularFire and Firebase to compatible releases
+- **security:** Removed the critical vulnerable dependency set and updated npm transitive dependencies
+- **compatibility:** Updated strict templates and modernized migrated Angular code
+
 ## 0.24.0 (2025-09-11)
 
 - **update:**

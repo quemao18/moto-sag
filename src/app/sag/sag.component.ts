@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { ReactiveFormsModule, FormsModule, UntypedFormControl, Validators, FormGroupDirective, NgForm, UntypedFormGroup } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -58,6 +58,7 @@ export interface DialogDataSagRear {
 		])
 	],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [ReactiveFormsModule, FormsModule, TranslateModule, MaterialModule],
 })
 export class SagComponent implements OnInit {
@@ -69,14 +70,14 @@ export class SagComponent implements OnInit {
 	sagEIdealMaxRear = 40;
 	sagDIdealMinRear = 100;
 	sagDIdealMaxRear = 110;
-	errorSagERear: string = '';
-	errorSagDRear: string = '';
+	errorSagERear: string | null = '';
+	errorSagDRear: string | null = '';
 	sagEIdealMinFront = 30;
 	sagEIdealMaxFront = 40;
 	sagDIdealMinFront = 60;
 	sagDIdealMaxFront = 70;
-	errorSagEFront: string = '';
-	errorSagDFront: string = '';
+	errorSagEFront: string | null = '';
+	errorSagDFront: string | null = '';
 
 	msgMorePre = "SAG.MORE_PRE";
 	msgLessPre = "SAG.LESS_PRE";
@@ -336,6 +337,7 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 	templateUrl: 'dialog-sag-setting-front.html',
 	styleUrls: ['./sag.component.css'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [FormsModule, TranslateModule, MaterialModule],
 })
 export class DialogOverviewDialogFront {
@@ -371,6 +373,7 @@ export class DialogOverviewDialogFront {
 	templateUrl: 'dialog-sag-setting-rear.html',
 	styleUrls: ['./sag.component.css'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [FormsModule, TranslateModule, MaterialModule],
 })
 export class DialogOverviewDialogRear {

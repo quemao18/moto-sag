@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { CookieConsentService } from '../services/cookie-consent.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,6 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
 	standalone: true,
 	imports: [MatButtonModule, MatCheckboxModule, MatIconModule, MatCardModule, TranslateModule, FormsModule],
 	styleUrls: ['./cookie-consent-banner.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	template: `
 		@if (visible()) {
 		  <div class="cc-root">

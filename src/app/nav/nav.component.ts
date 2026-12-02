@@ -1,5 +1,5 @@
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
-import { ChangeDetectorRef, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MediaMatcher } from '@angular/cdk/layout';
 import { MatSidenavModule, MatSidenav } from '@angular/material/sidenav';
 import * as Hammer from 'hammerjs';
@@ -16,6 +16,7 @@ import { MatMenuModule } from '@angular/material/menu';
     templateUrl: './nav.component.html',
     styleUrls: ['./nav.component.css'],
   standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [    
       CommonModule,
       RouterModule,
@@ -31,8 +32,8 @@ import { MatMenuModule } from '@angular/material/menu';
 export class NavComponent implements OnDestroy {
 
   mobileQuery: MediaQueryList;
-  @ViewChild('snav') public snav: MatSidenav;
-  public dark: boolean;
+  @ViewChild('snav') public snav!: MatSidenav;
+  public dark: boolean = false;
   name: string = "Moto SAG";
   lang: string = "es";
   
