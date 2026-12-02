@@ -1,5 +1,5 @@
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { AngularFireAnalytics } from '@angular/fire/compat/analytics';
 import { UntypedFormControl, Validators, FormGroupDirective, NgForm, UntypedFormGroup } from '@angular/forms';
@@ -35,6 +35,7 @@ import { MaterialModule } from '../material.module';
         ])
     ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterModule, TranslateModule, MaterialModule],
 })
 export class HomeComponent {
@@ -43,14 +44,14 @@ export class HomeComponent {
   sagEIdealMaxRear = 40;
   sagDIdealMinRear = 100;
   sagDIdealMaxRear = 110;
-  errorSagERear:string;
-  errorSagDRear:string;
+  errorSagERear: string | null = null;
+  errorSagDRear: string | null = null;
   sagEIdealMinFront = 30;
   sagEIdealMaxFront = 40;
   sagDIdealMinFront = 60;
   sagDIdealMaxFront = 70;
-  errorSagEFront:string;
-  errorSagDFront:string;
+  errorSagEFront: string | null = null;
+  errorSagDFront: string | null = null;
 
   msgMorePre =  "Aumentar precarga, apretar/cambiar resorte";
   msgLessPre =  "Quitar precarga, aflojar/cambiar resorte";

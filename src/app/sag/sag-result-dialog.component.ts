@@ -1,6 +1,6 @@
 import { trigger, state, style, transition, animate } from '@angular/animations';
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatGridListModule } from '@angular/material/grid-list';
@@ -20,6 +20,7 @@ import { AngularFireAnalytics } from '@angular/fire/compat/analytics';
     MatCardModule,
     MaterialModule
 ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger('animate', [
             state('*', style({
