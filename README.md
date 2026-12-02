@@ -97,6 +97,10 @@ SAG Dinámico Trasero: 600 - 495 = 105 mm → (Precarga correcta)
 
 Repositorio y código bajo mejoras continuas. ¡Contribuciones y sugerencias son bienvenidas!
 
+### Releases
+
+Cada actualización de `master` crea automáticamente un tag semver y un GitHub Release con notas generadas desde los cambios desde el último tag. Los mensajes `feat:` incrementan la versión minor; `fix:`, `bugfix:` y otros cambios incrementan patch; `!` o `BREAKING CHANGE:` incrementan major. Si los commits no siguen Conventional Commits, se usa patch.
+
 ## Licencia
 
 Si no se especifica lo contrario, se asume uso personal / educativo. Añade una licencia explícita si es necesario.

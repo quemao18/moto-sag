@@ -1,0 +1,48 @@
+name: Automatic release
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: automatic-release-master
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Skip stale master revisions
+        id: current
+        run: |
+          latest_master="$(git ls-remote origin refs/heads/master | cut -f1)"
+          if [ "$latest_master" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping release for stale master revision $GITHUB_SHA"
+          fi
+
+      - name: Calculate next version
+        id: version
+        if: steps.current.outputs.current == 'true'
+        run: node .github/scripts/next-release-version.cjs
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+
+      - name: Create tag and GitHub Release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
