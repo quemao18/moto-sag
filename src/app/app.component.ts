@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Meta } from "@angular/platform-browser";
 import { Router } from "@angular/router";
 import { VersionCheckService } from "./services/version-check.service";
@@ -17,6 +17,7 @@ import { PushNotificationService } from './services/push-notification.service';
     NavComponent,
     CookieConsentBannerComponent
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     PushNotificationService
   ]
