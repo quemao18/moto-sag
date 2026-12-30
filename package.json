@@ -45,7 +45,7 @@
     "@types/hammerjs": "^2.0.45",
     "@types/jasmine": "^5.1.15",
     "@types/node": "^20.19.43",
-    "firebase-tools": "^15.34.1",
+    "firebase-tools": "^16.0.1",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~5.1.2",
     "karma": "^6.4.3",
